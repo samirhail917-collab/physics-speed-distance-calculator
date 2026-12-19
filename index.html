@@ -1,0 +1,18 @@
+<!doctype html>
+<html lang="en-GB"><head><meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1">
+<title>Physics Speed and Distance Calculator</title>
+<style>body{font-family:system-ui,Arial,sans-serif;background:#ecfeff;color:#083344;margin:0;padding:32px}main{max-width:720px;margin:auto;background:#fff;padding:28px;border-radius:18px;box-shadow:0 10px 30px #0002}label{display:block;margin:16px 0 6px;font-weight:650}input,button{font:inherit;padding:12px;border-radius:10px;border:1px solid #a5d8e6;width:100%;box-sizing:border-box}button{background:#0e7490;color:#fff;border:0;margin-top:20px;cursor:pointer;font-weight:700}#out{background:#e0f7ff;padding:16px;border-radius:12px;margin-top:20px;line-height:1.7}</style></head>
+<body><main><h1>🏃 Physics Speed and Distance Calculator</h1>
+<p>Calculate average speed from distance and time. A quick study aid for physics students.</p>
+<label for="d">Distance (metres)</label><input id="d" type="number" step="any" value="100">
+<label for="t">Time (seconds)</label><input id="t" type="number" step="any" value="20">
+<button id="go">Calculate speed</button><div id="out" aria-live="polite"></div>
+<p><strong>Formula:</strong> average speed = distance ÷ time. Multiply m/s by 3.6 to get km/h.</p></main>
+<script>
+const out=document.getElementById('out');
+function calc(){const d=Number(document.getElementById('d').value);const t=Number(document.getElementById('t').value);
+if(!(d>=0)||!(t>0)){out.textContent='Please enter a distance of 0 or more and a time above 0.';return;}
+const v=d/t;
+out.innerHTML='<strong>Working:</strong> '+d+' ÷ '+t+' = '+v.toPrecision(6)+' m/s<br><strong>In km/h:</strong> '+(v*3.6).toPrecision(6)+' km/h';}
+document.getElementById('go').addEventListener('click',calc);calc();
+</script></body></html>
